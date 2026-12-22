@@ -1,1101 +1,617 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+here<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دنیای علم | دانشنامه جامع علم</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="An educational encyclopedia dedicated to cosmology, astronomy, space science and the universe.">
 
-body {
-    margin: 0;
-    font-family: Tahoma, Arial, sans-serif;
-    background: #eafffc;
-    color: #173c3b;
-    line-height: 2.1;
-}
+  <title>Cosmos — Cosmology & Space Encyclopedia</title>
 
-header {
-    background: linear-gradient(135deg, #008f83, #40e0d0);
-    color: white;
-    padding: 35px 15px;
-    text-align: center;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-header h1 {
-    font-size: 35px;
-    margin: 0;
-}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-header p {
-    margin: 5px 0 0;
-    font-size: 16px;
-}
+  <link rel="stylesheet" href="style.css">
 
-nav {
-    background: #075e59;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    padding: 10px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-nav button {
-    background: transparent;
-    border: 0;
-    color: white;
-    padding: 10px 18px;
-    font-family: inherit;
-    font-size: 15px;
-    cursor: pointer;
-    border-radius: 8px;
-}
-
-nav button:hover,
-nav button.active {
-    background: #40bfb3;
-    color: #073c38;
-}
-
-.container {
-    width: 92%;
-    max-width: 1050px;
-    margin: 30px auto;
-}
-
-.page {
-    display: none;
-    animation: appear .35s ease;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes appear {
-    from {opacity: 0; transform: translateY(8px);}
-    to {opacity: 1; transform: translateY(0);}
-}
-
-.hero {
-    background: linear-gradient(135deg, #075e59, #16a99b);
-    color: white;
-    padding: 55px 25px;
-    text-align: center;
-    border-radius: 18px;
-    margin-bottom: 25px;
-}
-
-.hero h2 {
-    font-size: 32px;
-    margin: 0 0 10px;
-}
-
-.hero p {
-    max-width: 700px;
-    margin: auto;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    margin: 20px 0;
-    box-shadow: 0 3px 14px #0000000c;
-    border: 1px solid #d5efeb;
-}
-
-.card h2,
-.card h3 {
-    color: #008f83;
-    margin-top: 0;
-}
-
-.card a {
-    color: #008f83;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.article-cover {
-    background: linear-gradient(135deg, #075e59, #40e0d0);
-    color: white;
-    padding: 35px 20px;
-    text-align: center;
-    border-radius: 16px;
-    margin-bottom: 25px;
-}
-
-.article-cover h2 {
-    font-size: 30px;
-    margin: 0;
-}
-
-.article-section {
-    background: white;
-    border-radius: 14px;
-    padding: 25px;
-    margin: 25px 0;
-    border-right: 5px solid #16a99b;
-    box-shadow: 0 3px 14px #0000000b;
-}
-
-.article-section h2 {
-    color: #008f83;
-    font-size: 24px;
-    margin-top: 0;
-}
-
-.article-section h3 {
-    color: #08736b;
-    margin-bottom: 5px;
-}
-
-.article-section p {
-    text-align: justify;
-}
-
-.science-image {
-    width: 100%;
-    max-height: 340px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin: 15px 0 5px;
-}
-
-.caption {
-    font-size: 12px;
-    color: #63827e;
-    text-align: center;
-    margin-top: 0;
-}
-
-.contents {
-    background: #d9f8f3;
-    padding: 22px;
-    border-radius: 14px;
-    margin: 25px 0;
-}
-
-.contents h2 {
-    margin-top: 0;
-    color: #075e59;
-}
-
-.contents a {
-    display: block;
-    padding: 5px 0;
-    color: #075e59;
-    text-decoration: none;
-}
-
-.contents a:hover {
-    color: #009688;
-    text-decoration: underline;
-}
-
-.random-box {
-    background: #d9f8f3;
-    border-radius: 14px;
-    padding: 22px;
-    margin: 20px 0;
-}
-
-.random-box h3 {
-    color: #008f83;
-    margin-top: 0;
-}
-
-.action {
-    background: #008f83;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 12px 22px;
-    font-family: inherit;
-    font-size: 15px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.action:hover {
-    background: #075e59;
-}
-
-footer {
-    background: #075e59;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 50px;
-}
-
-@media(max-width:600px) {
-    header h1 {font-size: 27px;}
-    .hero h2 {font-size: 25px;}
-    .article-section {padding: 17px;}
-    nav button {padding: 8px 11px; font-size: 13px;}
-}
-</style>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header>
-    <h1>دنیای علم</h1>
-    <p>سفری به دنیای دانش، کشف و اندیشه</p>
-</header>
+  <!-- Background -->
+  <div class="background-grid" aria-hidden="true"></div>
+  <div class="background-glow glow-one" aria-hidden="true"></div>
+  <div class="background-glow glow-two" aria-hidden="true"></div>
 
-<nav>
-    <button class="active" onclick="showPage('home', this)">خانه</button>
-    <button onclick="showPage('articles', this)">مقالات</button>
-    <button onclick="showPage('conclusion', this)">نتیجه‌گیری</button>
-</nav>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
 
-<main class="container">
+      <a href="#home" class="brand" aria-label="Cosmos home">
+        <span class="brand-symbol">✦</span>
+        <span class="brand-name">COSMOS</span>
+      </a>
 
-<!-- صفحه خانه -->
-<section id="home" class="page active">
+      <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mainNavigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-    <div class="hero">
-        <h2>من و هوش مصنوعی</h2>
-        <p>
-            اینجا جایی برای پرسیدن، کشف کردن و شناختن جهان است.
-            سفری میان علم، فناوری، طبیعت و رازهای ناشناخته جهان.
-        </p>
-    </div>
+      <nav class="main-navigation" id="mainNavigation">
 
-    <div class="card">
-        <h2>به دنیای علم خوش آمدید</h2>
-        <p>
-            علم تلاش انسان برای شناخت جهان پیرامون است.
-            از کوچک‌ترین ذرات سازنده ماده تا بزرگ‌ترین ساختارهای کیهانی،
-            از عملکرد سلول‌های زنده تا ساخت هوش مصنوعی؛ همه این موضوعات
-            بخشی از تلاش بشر برای درک واقعیت هستند.
-        </p>
-        <p>
-            در این وب‌سایت قرار است مفاهیم علمی را با دقت بررسی کنیم،
-            پرسش‌های مهم را مطرح کنیم و پاسخ آن‌ها را با کمک دانش علمی
-            و استدلال پیدا کنیم.
-        </p>
-        <button class="action" onclick="showPage('articles')">
-            مشاهده دانشنامه
-        </button>
-    </div>
+        <a href="#home" class="nav-link active" data-i18n="navHome">
+          Home
+        </a>
 
-    <div class="random-box">
-        <h3>گوشه‌ای تصادفی از دانشنامه</h3>
-        <div id="randomContent">
-            در حال انتخاب یک موضوع جالب...
+        <a href="#articles" class="nav-link" data-i18n="navArticles">
+          Research
+        </a>
+
+        <a href="#community" class="nav-link" data-i18n="navCommunity">
+          Community
+        </a>
+
+        <a href="#about" class="nav-link" data-i18n="navAbout">
+          About
+        </a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <div class="language-selector">
+          <label for="languageSelect" class="visually-hidden">
+            Select language
+          </label>
+
+          <select id="languageSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="fa">فارسی</option>
+            <option value="ar">العربية</option>
+            <option value="zh">中文</option>
+          </select>
         </div>
-        <button class="action" onclick="newRandom()">
-            موضوع دیگری نمایش بده
-        </button>
+
+        <a href="#articles" class="header-button" data-i18n="explore">
+          Explore
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- Home -->
+    <section class="hero-section" id="home">
+
+      <div class="container hero-content">
+
+        <div class="hero-label">
+          <span class="status-dot"></span>
+          <span data-i18n="heroLabel">
+            A scientific journey through the universe
+          </span>
+        </div>
+
+        <h1 data-i18n="heroTitle">
+          Discover the
+          <span class="gradient-text">Universe</span>
+          Beyond Imagination.
+        </h1>
+
+        <p class="hero-description" data-i18n="heroDescription">
+          Explore the origins, structure and mysteries of the cosmos
+          through carefully organized scientific research.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#articles" class="primary-button" data-i18n="startExploring">
+            Start Exploring
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a href="#about" class="secondary-button" data-i18n="learnMore">
+            Learn More
+          </a>
+
+        </div>
+
+        <div class="hero-search">
+
+          <span class="search-icon" aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="globalSearch"
+            placeholder="Search scientific articles..."
+            data-i18n-placeholder="searchPlaceholder"
+            autocomplete="off"
+            aria-label="Search articles">
+
+          <button id="searchButton" type="button" data-i18n="search">
+            Search
+          </button>
+
+        </div>
+
+        <p class="search-message" id="searchMessage" aria-live="polite"></p>
+
+      </div>
+
+      <!-- Abstract scientific decoration -->
+      <div class="hero-visual" aria-hidden="true">
+
+        <div class="orbit orbit-large">
+          <div class="orbit-point"></div>
+        </div>
+
+        <div class="orbit orbit-medium">
+          <div class="orbit-point"></div>
+        </div>
+
+        <div class="orbit orbit-small"></div>
+
+        <div class="hero-core">
+          <span>∞</span>
+        </div>
+
+        <div class="hero-particle particle-one"></div>
+        <div class="hero-particle particle-two"></div>
+        <div class="hero-particle particle-three"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Scientific facts -->
+    <section class="facts-section">
+      <div class="container facts-grid">
+
+        <div class="fact-item">
+          <span class="fact-number">13.8</span>
+          <span class="fact-unit">Billion years</span>
+          <span class="fact-label" data-i18n="factAge">
+            Approximate age of the universe
+          </span>
+        </div>
+
+        <div class="fact-item">
+          <span class="fact-number">8</span>
+          <span class="fact-unit">Planets</span>
+          <span class="fact-label" data-i18n="factPlanets">
+            In our solar system
+          </span>
+        </div>
+
+        <div class="fact-item">
+          <span class="fact-number">∞</span>
+          <span class="fact-unit">Questions</span>
+          <span class="fact-label" data-i18n="factQuestions">
+            Waiting to be explored
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Research -->
+    <section class="research-section section" id="articles">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="section-eyebrow" data-i18n="researchEyebrow">
+              KNOWLEDGE LIBRARY
+            </span>
+
+            <h2 data-i18n="researchTitle">
+              Scientific Research
+            </h2>
+
+            <p data-i18n="researchDescription">
+              Explore the science behind the universe.
+            </p>
+          </div>
+
+          <div class="research-controls">
+
+            <label for="articleFilter" class="visually-hidden">
+              Filter research
+            </label>
+
+            <select id="articleFilter">
+              <option value="all" data-i18n="allResearch">
+                All research
+              </option>
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- Chapter list -->
+        <div class="chapter-list" id="chapterList">
+
+          <!-- Chapters will be loaded by script.js -->
+
+          <div class="loading-state" id="chapterLoading">
+            <span class="loading-spinner"></span>
+            <p data-i18n="loading">
+              Loading research...
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- Article viewer -->
+        <article class="article-viewer" id="articleViewer" hidden>
+
+          <div class="article-toolbar">
+
+            <button
+              type="button"
+              class="back-button"
+              id="backToArticles"
+              data-i18n="backToResearch">
+              ← Back to research
+            </button>
+
+            <span class="article-language" id="articleLanguage">
+              EN
+            </span>
+
+          </div>
+
+          <div class="article-content" id="articleContent">
+
+            <!-- Article content will be loaded here -->
+
+          </div>
+
+          <div class="article-sources" id="articleSources">
+
+            <!-- Scientific references will be loaded here -->
+
+          </div>
+
+          <div class="article-question">
+
+            <h3 data-i18n="askAboutArticle">
+              Have a question about this research?
+            </h3>
+
+            <p data-i18n="askAboutDescription">
+              Ask the scientific assistant about the current article.
+            </p>
+
+            <button
+              type="button"
+              id="askArticleAI"
+              class="primary-button"
+              data-i18n="askAssistant">
+              Ask the assistant
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- AI Assistant -->
+    <section class="assistant-section section" id="assistant">
+
+      <div class="container">
+
+        <div class="assistant-card">
+
+          <div class="assistant-information">
+
+            <span class="section-eyebrow" data-i18n="assistantEyebrow">
+              SCIENTIFIC AI
+            </span>
+
+            <h2 data-i18n="assistantTitle">
+              Explore Your Questions
+            </h2>
+
+            <p data-i18n="assistantDescription">
+              Ask questions about the published research and explore
+              scientific concepts with the help of an AI assistant.
+            </p>
+
+            <div class="assistant-status">
+              <span class="status-dot"></span>
+              <span id="assistantStatus" data-i18n="assistantNotConnected">
+                Assistant connection not configured
+              </span>
+            </div>
+
+          </div>
+
+          <div class="assistant-chat" id="assistantChat">
+
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+              <div class="chat-message assistant-message">
+                <div class="message-avatar">✦</div>
+
+                <div class="message-body">
+                  <span class="message-name" data-i18n="assistantName">
+                    COSMOS AI
+                  </span>
+
+                  <p data-i18n="assistantWelcome">
+                    Welcome! Ask a question about the research in this encyclopedia.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <form id="assistantForm" class="chat-input-area">
+
+              <label for="assistantInput" class="visually-hidden">
+                Ask a scientific question
+              </label>
+
+              <input
+                type="text"
+                id="assistantInput"
+                placeholder="Ask a scientific question..."
+                data-i18n-placeholder="assistantPlaceholder"
+                maxlength="1000"
+                required>
+
+              <button type="submit" id="assistantSend" aria-label="Send message">
+                ↑
+              </button>
+
+            </form>
+
+            <p class="chat-disclaimer" data-i18n="assistantDisclaimer">
+              AI-generated answers should be checked against scientific references.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Community -->
+    <section class="community-section section" id="community">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="section-eyebrow" data-i18n="communityEyebrow">
+              SCIENTIFIC COMMUNITY
+            </span>
+
+            <h2 data-i18n="communityTitle">
+              Share Your Thoughts
+            </h2>
+
+            <p data-i18n="communityDescription">
+              Discuss scientific topics and share your ideas.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="community-layout">
+
+          <form id="commentForm" class="comment-form">
+
+            <h3 data-i18n="writeComment">
+              Write a comment
+            </h3>
+
+            <div class="form-field">
+
+              <label for="commentName" data-i18n="yourName">
+                Display name
+              </label>
+
+              <input
+                type="text"
+                id="commentName"
+                maxlength="40"
+                autocomplete="nickname"
+                placeholder="Your name"
+                data-i18n-placeholder="namePlaceholder"
+                required>
+
+            </div>
+
+            <div class="form-field">
+
+              <label for="commentArticle" data-i18n="selectArticle">
+                Research topic
+              </label>
+
+              <select id="commentArticle" required>
+                <option value="" data-i18n="chooseArticle">
+                  Choose a topic
+                </option>
+              </select>
+
+            </div>
+
+            <div class="form-field">
+
+              <label for="commentText" data-i18n="yourComment">
+                Your comment
+              </label>
+
+              <textarea
+                id="commentText"
+                rows="5"
+                maxlength="2000"
+                placeholder="Write your thoughts..."
+                data-i18n-placeholder="commentPlaceholder"
+                required></textarea>
+
+            </div>
+
+            <button type="submit" class="primary-button" id="submitComment" data-i18n="sendComment">
+              Submit comment
+            </button>
+
+            <p id="commentMessage" class="form-message" aria-live="polite"></p>
+
+          </form>
+
+
+          <div class="comments-container">
+
+            <div class="comments-header">
+              <h3 data-i18n="recentComments">
+                Recent comments
+              </h3>
+
+              <span id="commentCount">0</span>
+            </div>
+
+            <div id="commentsList" class="comments-list" aria-live="polite">
+
+              <div class="empty-state">
+                <span>✦</span>
+                <p data-i18n="noComments">
+                  No comments have been published yet.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- About -->
+    <section class="about-section section" id="about">
+
+      <div class="container about-content">
+
+        <span class="section-eyebrow" data-i18n="aboutEyebrow">
+          ABOUT THIS ENCYCLOPEDIA
+        </span>
+
+        <h2 data-i18n="aboutTitle">
+          Understanding the Universe Through Science
+        </h2>
+
+        <p data-i18n="aboutDescription">
+          COSMOS is an educational knowledge platform focused on
+          cosmology, astronomy, the solar system and the physical
+          phenomena that shape our universe.
+        </p>
+
+        <div class="about-values">
+
+          <div class="about-value">
+            <span>01</span>
+            <h3 data-i18n="valueAccuracy">Scientific accuracy</h3>
+          </div>
+
+          <div class="about-value">
+            <span>02</span>
+            <h3 data-i18n="valueLearning">Accessible learning</h3>
+          </div>
+
+          <div class="about-value">
+            <span>03</span>
+            <h3 data-i18n="valueDiscovery">Continuous discovery</h3>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div class="footer-brand">
+
+        <a href="#home" class="brand">
+          <span class="brand-symbol">✦</span>
+          <span class="brand-name">COSMOS</span>
+        </a>
+
+        <p data-i18n="footerDescription">
+          A journey through space, science and discovery.
+        </p>
+
+      </div>
+
+      <div class="footer-links">
+
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#articles" data-i18n="navArticles">Research</a>
+        <a href="#community" data-i18n="navCommunity">Community</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © <span id="currentYear">2026</span> COSMOS.
+          <span data-i18n="rights">All rights reserved.</span>
+        </p>
+
+        <p data-i18n="footerDisclaimer">
+          Educational scientific content.
+        </p>
+      </div>
+
     </div>
 
-    <div class="card">
-        <h2>چه چیزهایی در اینجا می‌خوانیم؟</h2>
-        <p>
-            نجوم، فیزیک، شیمی، زیست‌شناسی، ریاضیات، زمین‌شناسی،
-            هوش مصنوعی، رباتیک و بسیاری از موضوعات دیگر.
-        </p>
-        <p>
-            تمام این موضوعات در مقاله جامع ما گردآوری شده‌اند.
-        </p>
-    </div>
-
-</section>
-
-
-<!-- صفحه مقالات -->
-<section id="articles" class="page">
-
-    <div class="hero">
-        <h2>مقالات علمی</h2>
-        <p>مجموعه‌ای از نوشته‌ها و پژوهش‌های علمی</p>
-    </div>
-
-    <div class="card">
-        <h2>۱. دانشنامه جامع علم</h2>
-        <p>
-            از بنیادی‌ترین مفاهیم جهان تا مرزهای دانش بشری
-        </p>
-        <p>
-            یک مقاله جامع درباره شاخه‌های گوناگون علم؛
-            از نجوم و فیزیک گرفته تا شیمی، زیست‌شناسی،
-            ریاضیات و فناوری‌های آینده.
-        </p>
-        <button class="action" onclick="showPage('article')">
-            مطالعه مقاله
-        </button>
-    </div>
-
-    <p style="text-align:center;color:#63827e">
-        در آینده مقاله‌های جدید به این فهرست اضافه خواهند شد.
-    </p>
-
-</section>
-
-
-<!-- صفحه مقاله جامع -->
-<section id="article" class="page">
-
-    <div class="article-cover">
-        <h2>دانشنامه جامع علم</h2>
-        <p>از بنیادی‌ترین مفاهیم جهان تا مرزهای دانش بشری</p>
-    </div>
-
-    <div class="card">
-        <h2>مقدمه</h2>
-        <p>
-            انسان از آغاز تاریخ همواره با پرسش‌هایی درباره جهان روبه‌رو بوده است.
-            آسمان چگونه شکل گرفته؟ ماده از چه ساخته شده است؟
-            زندگی چگونه به وجود آمده؟ چرا سیاره‌ها به دور ستاره‌ها می‌چرخند؟
-            مغز چگونه فکر می‌کند؟
-        </p>
-        <p>
-            علم مجموعه‌ای از پاسخ‌های همیشگی و تغییرناپذیر نیست؛
-            بلکه روشی برای بررسی جهان، آزمودن فرضیه‌ها و اصلاح دانسته‌هاست.
-            هر کشف تازه می‌تواند پرسش‌های جدیدی ایجاد کند و مسیر پژوهش را تغییر دهد.
-        </p>
-    </div>
-
-    <div class="contents">
-        <h2>فهرست دانشنامه</h2>
-        <a href="#chapter1">۱. علم و روش شناخت جهان</a>
-        <a href="#chapter2">۲. نجوم و اخترفیزیک</a>
-        <a href="#chapter3">۳. فیزیک و قوانین طبیعت</a>
-        <a href="#chapter4">۴. شیمی و ساختار ماده</a>
-        <a href="#chapter5">۵. زیست‌شناسی و حیات</a>
-        <a href="#chapter6">۶. زمین‌شناسی و سیاره زمین</a>
-        <a href="#chapter7">۷. ریاضیات و زبان جهان</a>
-        <a href="#chapter8">۸. هوش مصنوعی و علوم رایانه</a>
-        <a href="#chapter9">۹. رباتیک و مهندسی</a>
-        <a href="#chapter10">۱۰. مرزهای دانش و آینده علم</a>
-    </div>
-
-
-    <article class="article-section" id="chapter1">
-        <h2>۱. علم و روش شناخت جهان</h2>
-
-        <h3>علم چیست؟</h3>
-        <p>
-            علم روشی منظم برای شناخت پدیده‌های طبیعی و بررسی روابط میان آن‌هاست.
-            در علم، یک ادعا صرفاً به دلیل مشهور بودن یا گفته شدن توسط یک فرد
-            پذیرفته نمی‌شود؛ بلکه باید بتوان آن را با شواهد، مشاهده و آزمایش بررسی کرد.
-        </p>
-
-        <h3>مشاهده و پرسش</h3>
-        <p>
-            بسیاری از پژوهش‌های علمی با مشاهده یک پدیده آغاز می‌شوند.
-            برای مثال، مشاهده حرکت سایه‌ها در طول روز می‌تواند این پرسش را ایجاد کند
-            که چرا جهت و طول سایه تغییر می‌کند.
-            دانشمند سپس پرسشی دقیق و قابل بررسی مطرح می‌کند.
-        </p>
-
-        <h3>فرضیه و آزمایش</h3>
-        <p>
-            فرضیه توضیحی پیشنهادی برای یک پدیده است که می‌توان آن را آزمایش کرد.
-            فرضیه باید به شکلی باشد که شواهد بتوانند آن را تأیید یا رد کنند.
-            آزمایش کنترل‌شده به پژوهشگر کمک می‌کند اثر یک عامل را از عوامل دیگر جدا کند.
-        </p>
-
-        <h3>نظریه علمی</h3>
-        <p>
-            در زبان روزمره، نظریه گاهی به معنی حدس به کار می‌رود؛
-            اما نظریه علمی توضیحی گسترده است که با مجموعه بزرگی از شواهد
-            پشتیبانی می‌شود و می‌تواند پدیده‌های مختلف را توضیح دهد.
-            نظریه تکامل و نظریه نسبیت نمونه‌هایی از نظریه‌های علمی هستند.
-        </p>
-
-        <h3>محدودیت‌های علم</h3>
-        <p>
-            علم درباره پدیده‌هایی پژوهش می‌کند که بتوان آن‌ها را به کمک
-            شواهد و روش‌های قابل بررسی مطالعه کرد.
-            نتیجه‌های علمی نیز ممکن است با کشف شواهد دقیق‌تر اصلاح شوند.
-            این ویژگی ضعف علم نیست؛ یکی از مهم‌ترین نقاط قوت آن است.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter2">
-        <h2>۲. نجوم و اخترفیزیک</h2>
-
-        <img class="science-image"
-        src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200"
-        alt="تصویر کهکشان و فضای عمیق">
-        <p class="caption">نمایی از ساختارهای کیهانی</p>
-
-        <h3>جهان و مقیاس کیهانی</h3>
-        <p>
-            نجوم علمی است که اجرام و پدیده‌های آسمانی مانند ستاره‌ها،
-            سیاره‌ها، کهکشان‌ها و سیاه‌چاله‌ها را بررسی می‌کند.
-            فاصله‌ها در جهان آن‌قدر بزرگ‌اند که استفاده از کیلومتر
-            همیشه کاربردی نیست. به همین دلیل از واحدهایی مانند سال نوری
-            استفاده می‌شود.
-        </p>
-
-        <h3>سال نوری چیست؟</h3>
-        <p>
-            سال نوری واحد فاصله است، نه زمان.
-            این واحد برابر مسافتی است که نور در خلأ طی یک سال می‌پیماید؛
-            تقریباً ۹٫۴۶ تریلیون کیلومتر.
-            چون سرعت نور محدود است، وقتی به اجرام دوردست نگاه می‌کنیم،
-            در واقع نور گذشته آن‌ها را مشاهده می‌کنیم.
-        </p>
-
-        <h3>ستاره‌ها چگونه متولد می‌شوند؟</h3>
-        <p>
-            ستاره‌ها معمولاً در ابرهای عظیم گاز و غبار میان‌ستاره‌ای شکل می‌گیرند.
-            گرانش باعث جمع شدن ماده می‌شود و با افزایش فشار و دما در مرکز،
-            شرایط لازم برای آغاز همجوشی هسته‌ای فراهم می‌شود.
-        </p>
-
-        <h3>همجوشی هسته‌ای</h3>
-        <p>
-            در ستاره‌هایی مانند خورشید، هسته‌های هیدروژن در شرایط بسیار داغ
-            و پرفشار با یکدیگر ترکیب می‌شوند و هسته‌های سنگین‌تری می‌سازند.
-            بخشی از جرم به انرژی تبدیل می‌شود.
-            همین انرژی منبع اصلی نور و گرمای خورشید است.
-        </p>
-
-        <h3>سیاه‌چاله‌ها</h3>
-        <p>
-            سیاه‌چاله ناحیه‌ای از فضا و زمان است که گرانش آن به اندازه‌ای
-            شدید است که پس از عبور از مرزی به نام افق رویداد،
-            حتی نور نیز نمی‌تواند به بیرون بازگردد.
-            سیاه‌چاله‌ها را می‌توان از طریق اثرشان بر ماده و نور اطرافشان مطالعه کرد.
-        </p>
-
-        <h3>ماده تاریک و انرژی تاریک</h3>
-        <p>
-            مشاهدات نجومی نشان می‌دهند که مقدار ماده قابل مشاهده برای توضیح
-            برخی حرکت‌های کهکشانی کافی نیست. دانشمندان برای توضیح این آثار
-            از مفهوم ماده تاریک استفاده می‌کنند.
-            همچنین شتاب گرفتن انبساط کیهان با مفهومی به نام انرژی تاریک
-            توصیف می‌شود. ماهیت دقیق این دو هنوز از پرسش‌های باز فیزیک است.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter3">
-        <h2>۳. فیزیک و قوانین طبیعت</h2>
-
-        <img class="science-image"
-        src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200"
-        alt="نمایی از مفاهیم فیزیک و ریاضیات">
-        <p class="caption">فیزیک برای توصیف طبیعت از مدل‌های ریاضی استفاده می‌کند.</p>
-
-        <h3>فیزیک چه چیزی را بررسی می‌کند؟</h3>
-        <p>
-            فیزیک به مطالعه ماده، انرژی، حرکت، نیرو، فضا و زمان می‌پردازد.
-            هدف آن یافتن قوانین و الگوهایی است که رفتار جهان را توضیح می‌دهند.
-            از سقوط یک جسم تا حرکت کهکشان‌ها، بسیاری از پدیده‌ها
-            موضوع بررسی فیزیک هستند.
-        </p>
-
-        <h3>حرکت و قوانین نیوتن</h3>
-        <p>
-            قانون اول نیوتن بیان می‌کند که اگر نیروی خالص وارد بر جسم صفر باشد،
-            جسم حالت سکون یا حرکت مستقیم‌الخط یکنواخت خود را حفظ می‌کند.
-            قانون دوم رابطه نیرو، جرم و شتاب را بیان می‌کند:
-        </p>
-        <p style="text-align:center;font-size:23px;direction:ltr">
-            F = ma
-        </p>
-        <p>
-            در این رابطه F نیروی خالص، m جرم و a شتاب است.
-            قانون سوم نیز می‌گوید نیروهای کنش و واکنش از نظر اندازه برابر
-            و از نظر جهت مخالف‌اند و بر دو جسم متفاوت وارد می‌شوند.
-        </p>
-
-        <h3>انرژی و پایستگی</h3>
-        <p>
-            انرژی کمیتی است که در توصیف توانایی انجام کار یا ایجاد تغییر
-            به کار می‌رود. انرژی می‌تواند از شکلی به شکل دیگر تبدیل شود؛
-            برای مثال انرژی پتانسیل گرانشی یک جسم در حال سقوط
-            به انرژی جنبشی تبدیل می‌شود.
-            در یک سامانه منزوی، انرژی کل پایسته می‌ماند.
-        </p>
-
-        <h3>الکتریسیته و مغناطیس</h3>
-        <p>
-            الکتریسیته و مغناطیس دو جنبه مرتبط از پدیده الکترومغناطیسی‌اند.
-            بارهای الکتریکی میدان الکتریکی ایجاد می‌کنند و بارهای متحرک
-            می‌توانند میدان مغناطیسی به وجود آورند.
-            بسیاری از فناوری‌های روزمره، از موتورهای الکتریکی تا ارتباطات،
-            بر این اصول تکیه دارند.
-        </p>
-
-        <h3>نسبیت</h3>
-        <p>
-            نظریه نسبیت خاص نشان می‌دهد که اندازه‌گیری زمان و فاصله
-            به حرکت ناظر وابسته است و سرعت نور در خلأ برای همه ناظران لَخت یکسان است.
-            نسبیت عام گرانش را به شکل خمیدگی فضا-زمان در حضور جرم و انرژی توضیح می‌دهد.
-        </p>
-
-        <h3>فیزیک کوانتومی</h3>
-        <p>
-            مکانیک کوانتومی رفتار ماده و نور را در مقیاس اتمی و زیراتمی بررسی می‌کند.
-            در این مقیاس، برخی کمیت‌ها به صورت گسسته ظاهر می‌شوند
-            و پیش‌بینی‌ها اغلب با احتمال بیان می‌شوند.
-            این نظریه پایه فناوری‌هایی مانند لیزر و نیمه‌رساناهاست.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter4">
-        <h2>۴. شیمی و ساختار ماده</h2>
-
-        <img class="science-image"
-        src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1200"
-        alt="تجهیزات آزمایشگاه شیمی">
-        <p class="caption">شیمی ساختار، ویژگی‌ها و دگرگونی ماده را بررسی می‌کند.</p>
-
-        <h3>ماده از چه ساخته شده است؟</h3>
-        <p>
-            شیمی علمی است که ترکیب، ساختار، ویژگی‌ها و تغییرات ماده را بررسی می‌کند.
-            ماده از اتم‌ها تشکیل شده است.
-            اتم‌ها نیز از ذرات زیراتمی مانند پروتون، نوترون و الکترون ساخته شده‌اند.
-        </p>
-
-        <h3>ساختار اتم</h3>
-        <p>
-            پروتون دارای بار مثبت و نوترون بدون بار الکتریکی است.
-            این دو ذره در هسته اتم قرار دارند.
-            الکترون‌ها دارای بار منفی‌اند و در ناحیه‌ای پیرامون هسته
-            توزیع می‌شوند. تعداد پروتون‌ها عدد اتمی عنصر را تعیین می‌کند.
-        </p>
-
-        <h3>جدول تناوبی</h3>
-        <p>
-            عناصر شیمیایی بر اساس عدد اتمی در جدول تناوبی مرتب شده‌اند.
-            آرایش الکترون‌ها باعث می‌شود عناصر یک گروه
-            برخی ویژگی‌های شیمیایی مشابه داشته باشند.
-            جدول تناوبی ابزاری اساسی برای پیش‌بینی رفتار عناصر است.
-        </p>
-
-        <h3>پیوندهای شیمیایی</h3>
-        <p>
-            اتم‌ها می‌توانند با پیوندهای شیمیایی به یکدیگر متصل شوند.
-            در پیوند یونی، انتقال الکترون و جاذبه میان یون‌های مخالف اهمیت دارد.
-            در پیوند کووالانسی، اتم‌ها یک یا چند جفت الکترون را به اشتراک می‌گذارند.
-            پیوند فلزی نیز در بسیاری از ویژگی‌های فلزها نقش دارد.
-        </p>
-
-        <h3>واکنش‌های شیمیایی</h3>
-        <p>
-            در واکنش شیمیایی، آرایش اتم‌ها تغییر می‌کند و مواد تازه‌ای تشکیل می‌شوند.
-            قانون پایستگی جرم بیان می‌کند که در یک واکنش شیمیایی معمولی،
-            تعداد اتم‌های هر عنصر حفظ می‌شود.
-            به همین دلیل معادله واکنش باید موازنه شود.
-        </p>
-
-        <h3>اسیدها و بازها</h3>
-        <p>
-            اسیدها و بازها را می‌توان با چندین نظریه تعریف کرد.
-            در تعریف برونستد-لوری، اسید دهنده پروتون و باز پذیرنده پروتون است.
-            مقیاس pH برای بیان میزان اسیدی یا بازی بودن محلول‌های آبی به کار می‌رود.
-        </p>
-
-        <h3>شیمی آلی و شیمی معدنی</h3>
-        <p>
-            شیمی آلی عمدتاً ترکیبات کربن را بررسی می‌کند و در شناخت داروها،
-            پلیمرها و مولکول‌های زیستی اهمیت دارد.
-            شیمی معدنی به بسیاری از ترکیبات و عناصر دیگر،
-            از جمله فلزها و مواد معدنی می‌پردازد.
-        </p>
-
-        <h3>ترمودینامیک شیمیایی</h3>
-        <p>
-            ترمودینامیک تغییرات انرژی و گرما را در فرایندهای شیمیایی بررسی می‌کند.
-            آنتالپی، آنتروپی و انرژی آزاد گیبس از کمیت‌های مهم این حوزه‌اند.
-            انرژی آزاد گیبس در شرایط مشخص به پیش‌بینی خودبه‌خودی بودن
-            یک فرایند کمک می‌کند.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter5">
-        <h2>۵. زیست‌شناسی و حیات</h2>
-
-        <img class="science-image"
-        src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1200"
-        alt="تصویر علمی مرتبط با سلول و زیست شناسی">
-        <p class="caption">ساختارهای سلولی اساس فعالیت موجودات زنده‌اند.</p>
-
-        <h3>حیات چیست؟</h3>
-        <p>
-            زیست‌شناسی علم مطالعه موجودات زنده و فرایندهای مربوط به آن‌هاست.
-            موجودات زنده معمولاً دارای ساختار سلولی‌اند،
-            از انرژی استفاده می‌کنند، به محیط پاسخ می‌دهند
-            و توانایی رشد و تولیدمثل دارند.
-        </p>
-
-        <h3>سلول؛ واحد بنیادی حیات</h3>
-        <p>
-            سلول کوچک‌ترین واحدی است که ویژگی‌های اصلی حیات را نشان می‌دهد.
-            برخی جانداران فقط از یک سلول تشکیل شده‌اند،
-            در حالی که بدن جانداران پیچیده از میلیاردها سلول تشکیل شده است.
-            سلول‌ها دارای ساختارهایی هستند که وظایف متفاوتی انجام می‌دهند.
-        </p>
-
-        <h3>DNA و اطلاعات ژنتیکی</h3>
-        <p>
-            DNA مولکولی است که بخش بزرگی از اطلاعات وراثتی موجودات زنده
-            را در خود نگهداری می‌کند.
-            ترتیب بازهای شیمیایی آن اطلاعات لازم برای ساخت بسیاری از پروتئین‌ها
-            و تنظیم فعالیت سلول را فراهم می‌کند.
-        </p>
-
-        <h3>ژن و وراثت</h3>
-        <p>
-            ژن بخشی از ماده ژنتیکی است که در تولید یک محصول عملکردی
-            مانند RNA یا پروتئین نقش دارد.
-            ویژگی‌های جانداران معمولاً نتیجه تعامل ژن‌ها و محیط هستند.
-            بنابراین همه تفاوت‌های میان افراد فقط با ژنتیک توضیح داده نمی‌شوند.
-        </p>
-
-        <h3>تکامل زیستی</h3>
-        <p>
-            تکامل به تغییر ویژگی‌های وراثتی جمعیت‌ها در نسل‌های متوالی گفته می‌شود.
-            انتخاب طبیعی یکی از سازوکارهای مهم تکامل است:
-            ویژگی‌هایی که در محیطی مشخص به بقا و تولیدمثل موفق‌تر کمک می‌کنند،
-            ممکن است در نسل‌های بعد فراوان‌تر شوند.
-        </p>
-
-        <h3>تنوع زیستی</h3>
-        <p>
-            تنوع زیستی شامل گوناگونی ژن‌ها، گونه‌ها و زیست‌بوم‌هاست.
-            این تنوع در پایداری اکوسیستم‌ها و ادامه بسیاری از فرایندهای طبیعی
-            نقش دارد. تخریب زیستگاه‌ها، آلودگی و تغییرات اقلیمی
-            از عوامل تهدیدکننده تنوع زیستی‌اند.
-        </p>
-
-        <h3>زیست‌شناسی مولکولی</h3>
-        <p>
-            زیست‌شناسی مولکولی فعالیت مولکول‌هایی مانند DNA، RNA و پروتئین‌ها
-            را بررسی می‌کند. شناخت این فرایندها در پزشکی،
-            ژنتیک، زیست‌فناوری و پژوهش‌های مربوط به بیماری‌ها کاربرد دارد.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter6">
-        <h2>۶. زمین‌شناسی و سیاره زمین</h2>
-
-        <img class="science-image"
-        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200"
-        alt="کوهستان و ساختارهای طبیعی زمین">
-        <p class="caption">زمین‌شناسی تاریخ و ساختار سیاره ما را بررسی می‌کند.</p>
-
-        <h3>ساختار درونی زمین</h3>
-        <p>
-            زمین از لایه‌هایی با ویژگی‌های متفاوت تشکیل شده است.
-            پوسته بیرونی‌ترین لایه جامد است.
-            زیر آن گوشته قرار دارد و در مرکز زمین هسته وجود دارد.
-            هسته بیرونی مایع و هسته درونی عمدتاً جامد است.
-        </p>
-
-        <h3>سنگ‌کره و صفحه‌های زمین‌ساختی</h3>
-        <p>
-            سنگ‌کره شامل پوسته و بخش بالایی و سخت گوشته است.
-            این لایه به صفحه‌های بزرگی تقسیم شده که نسبت به یکدیگر حرکت می‌کنند.
-            برخورد، دور شدن یا لغزش این صفحه‌ها می‌تواند
-            در ایجاد کوه‌ها، زمین‌لرزه‌ها و آتشفشان‌ها نقش داشته باشد.
-        </p>
-
-        <h3>چرخه سنگ</h3>
-        <p>
-            سنگ‌ها به سه گروه اصلی آذرین، رسوبی و دگرگونی تقسیم می‌شوند.
-            سنگ‌های آذرین از سرد شدن مواد مذاب تشکیل می‌شوند.
-            سنگ‌های رسوبی از انباشته شدن و فشرده شدن رسوبات به وجود می‌آیند.
-            سنگ‌های دگرگونی نیز بر اثر فشار، دما یا سیالات تغییر می‌کنند.
-        </p>
-
-        <h3>تاریخ زمین</h3>
-        <p>
-            زمین حدود ۴٫۵۴ میلیارد سال پیش شکل گرفته است.
-            دانشمندان با بررسی سنگ‌ها، فسیل‌ها و روش‌های سن‌سنجی
-            تاریخ طولانی زمین را بازسازی می‌کنند.
-            این تاریخ شامل دگرگونی‌های بزرگ آب‌وهوا، قاره‌ها و حیات است.
-        </p>
-
-        <h3>اقلیم و تغییرات آب‌وهوا</h3>
-        <p>
-            اقلیم به الگوی بلندمدت شرایط جوی یک منطقه گفته می‌شود.
-            گازهای گلخانه‌ای مانند دی‌اکسید کربن بخشی از گرمای خروجی زمین
-            را جذب می‌کنند. افزایش غلظت این گازها بر اثر فعالیت‌های انسانی
-            یکی از عوامل اصلی گرمایش جهانی معاصر است.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter7">
-        <h2>۷. ریاضیات و زبان جهان</h2>
-
-        <img class="science-image"
-        src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=1200"
-        alt="فرمول‌های ریاضی">
-        <p class="caption">ریاضیات ابزار توصیف الگوها و روابط است.</p>
-
-        <h3>ریاضیات چیست؟</h3>
-        <p>
-            ریاضیات علم بررسی کمیت، ساختار، الگو، فضا و تغییر است.
-            ریاضیات فقط محاسبه اعداد نیست؛ بلکه زبانی دقیق برای
-            ساخت مدل‌ها، اثبات گزاره‌ها و بررسی روابط میان مفاهیم است.
-        </p>
-
-        <h3>جبر</h3>
-        <p>
-            جبر با نمادها و متغیرها سروکار دارد.
-            به کمک جبر می‌توان روابطی را بیان کرد که فقط به یک عدد مشخص
-            محدود نیستند. معادلات، نامعادلات و توابع از موضوعات مهم این شاخه‌اند.
-        </p>
-
-        <h3>هندسه</h3>
-        <p>
-            هندسه به مطالعه شکل‌ها، اندازه‌ها و روابط فضایی می‌پردازد.
-            هندسه اقلیدسی بر مفاهیمی مانند نقطه، خط، زاویه و سطح تکیه دارد.
-            هندسه‌های نااقلیدسی نیز در ریاضیات و فیزیک مدرن اهمیت دارند.
-        </p>
-
-        <h3>حساب دیفرانسیل و انتگرال</h3>
-        <p>
-            حسابان ابزارهایی برای بررسی تغییر و انباشت فراهم می‌کند.
-            مشتق نرخ تغییر یک کمیت را توصیف می‌کند و انتگرال
-            در محاسبه مساحت، حجم و مجموع پیوسته کاربرد دارد.
-            این مفاهیم در فیزیک، مهندسی و اقتصاد بسیار مهم‌اند.
-        </p>
-
-        <h3>احتمال و آمار</h3>
-        <p>
-            احتمال به بررسی عدم قطعیت می‌پردازد و آمار ابزارهایی برای
-            جمع‌آوری، تحلیل و تفسیر داده‌ها فراهم می‌کند.
-            این دو شاخه در پزشکی، علوم اجتماعی، هوش مصنوعی
-            و پژوهش‌های تجربی نقش مهمی دارند.
-        </p>
-
-        <h3>نظریه اعداد و ریاضیات گسسته</h3>
-        <p>
-            نظریه اعداد ویژگی‌های اعداد صحیح را بررسی می‌کند.
-            ریاضیات گسسته نیز ساختارهایی مانند گراف‌ها،
-            مجموعه‌ها و ترکیبیات را مطالعه می‌کند.
-            این مباحث پایه بسیاری از الگوریتم‌ها و علوم رایانه هستند.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter8">
-        <h2>۸. هوش مصنوعی و علوم رایانه</h2>
-
-        <img class="science-image"
-        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200"
-        alt="هوش مصنوعی و فناوری رایانه">
-        <p class="caption">هوش مصنوعی از داده و الگوریتم برای انجام وظایف استفاده می‌کند.</p>
-
-        <h3>علوم رایانه چیست؟</h3>
-        <p>
-            علوم رایانه فقط درباره استفاده از رایانه نیست؛
-            این علم به بررسی محاسبه، الگوریتم‌ها، داده‌ها،
-            زبان‌های برنامه‌نویسی و روش حل مسئله می‌پردازد.
-        </p>
-
-        <h3>الگوریتم</h3>
-        <p>
-            الگوریتم مجموعه‌ای دقیق از مراحل برای حل یک مسئله است.
-            یک دستور پخت غذا، روش مرتب‌سازی داده‌ها یا محاسبه مسیر
-            می‌تواند نمونه‌ای از الگوریتم باشد.
-            الگوریتم خوب باید روشن، قابل اجرا و از نظر منابع محاسباتی مناسب باشد.
-        </p>
-
-        <h3>هوش مصنوعی</h3>
-        <p>
-            هوش مصنوعی حوزه‌ای از علوم رایانه است که سامانه‌هایی
-            طراحی می‌کند تا وظایفی مانند تشخیص الگو، تحلیل داده،
-            پردازش زبان و تصمیم‌گیری را انجام دهند.
-            همه سامانه‌های هوش مصنوعی به یک روش کار نمی‌کنند.
-        </p>
-
-        <h3>یادگیری ماشین</h3>
-        <p>
-            یادگیری ماشین شاخه‌ای از هوش مصنوعی است.
-            در این روش، الگوریتم با استفاده از داده‌ها
-            الگوهایی را یاد می‌گیرد و برای پیش‌بینی یا دسته‌بندی به کار می‌رود.
-            کیفیت داده‌ها و نحوه ارزیابی مدل در عملکرد آن اهمیت زیادی دارند.
-        </p>
-
-        <h3>شبکه‌های عصبی</h3>
-        <p>
-            شبکه‌های عصبی مصنوعی مدل‌هایی محاسباتی هستند
-            که از برخی ایده‌های ساده‌شده درباره شبکه‌های عصبی زیستی الهام گرفته‌اند.
-            این مدل‌ها از لایه‌هایی از واحدهای محاسباتی تشکیل می‌شوند
-            و با تنظیم پارامترهای خود می‌توانند الگوهای پیچیده را بیاموزند.
-        </p>
-
-        <h3>یادگیری عمیق و مدل‌های زبانی</h3>
-        <p>
-            یادگیری عمیق از شبکه‌های عصبی چندلایه استفاده می‌کند.
-            مدل‌های زبانی بزرگ با آموزش روی حجم زیادی از داده‌های متنی،
-            الگوهای زبان را می‌آموزند و می‌توانند متن تولید کنند،
-            پرسش‌ها را پاسخ دهند و در کارهای زبانی کمک کنند.
-            با این حال ممکن است پاسخ نادرست یا ساختگی نیز تولید کنند.
-        </p>
-
-        <h3>اخلاق و مسئولیت در هوش مصنوعی</h3>
-        <p>
-            مسائلی مانند حریم خصوصی، سوگیری داده‌ها، امنیت،
-            شفافیت و تأثیر بر مشاغل از موضوعات مهم اخلاق هوش مصنوعی‌اند.
-            توسعه این فناوری باید همراه با ارزیابی خطرها و مسئولیت‌پذیری باشد.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter9">
-        <h2>۹. رباتیک و مهندسی</h2>
-
-        <img class="science-image"
-        src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200"
-        alt="ربات انسان‌نما">
-        <p class="caption">رباتیک ترکیبی از مهندسی، الکترونیک و برنامه‌نویسی است.</p>
-
-        <h3>ربات چیست؟</h3>
-        <p>
-            ربات سامانه‌ای فیزیکی است که می‌تواند با استفاده از حسگرها،
-            پردازش اطلاعات و عملگرها وظایفی را انجام دهد.
-            همه ربات‌ها انسان‌نما نیستند؛ بسیاری از آن‌ها
-            در کارخانه‌ها، آزمایشگاه‌ها، بیمارستان‌ها و فضا فعالیت می‌کنند.
-        </p>
-
-        <h3>اجزای اصلی ربات</h3>
-        <p>
-            یک ربات معمولاً از حسگرها، واحد پردازش، منبع انرژی
-            و عملگرها تشکیل می‌شود.
-            حسگرها اطلاعات محیط را دریافت می‌کنند،
-            پردازشگر آن‌ها را تحلیل می‌کند و عملگرها باعث حرکت یا انجام کار می‌شوند.
-        </p>
-
-        <h3>سامانه‌های کنترل</h3>
-        <p>
-            مهندسی کنترل به طراحی سامانه‌هایی می‌پردازد
-            که رفتار یک سیستم را به سمت هدف مشخص هدایت می‌کنند.
-            در کنترل بازخوردی، خروجی اندازه‌گیری می‌شود
-            و با مقدار مطلوب مقایسه می‌گردد تا خطا اصلاح شود.
-        </p>
-
-        <h3>مهندسی مکانیک و برق</h3>
-        <p>
-            مهندسی مکانیک با حرکت، نیرو، طراحی قطعات و تبدیل انرژی سروکار دارد.
-            مهندسی برق نیز مدارها، الکترونیک، انرژی و سامانه‌های ارتباطی را بررسی می‌کند.
-            بسیاری از ربات‌ها برای عملکرد درست به ترکیب این دو حوزه نیاز دارند.
-        </p>
-
-        <h3>ربات‌های هوشمند</h3>
-        <p>
-            ترکیب رباتیک با هوش مصنوعی باعث شده ربات‌ها بتوانند
-            محیط را بهتر درک کنند، مسیر انتخاب کنند و برخی وظایف پیچیده را انجام دهند.
-            با این حال، عملکرد آن‌ها به طراحی، داده‌ها،
-            شرایط محیط و محدودیت‌های فنی وابسته است.
-        </p>
-    </article>
-
-
-    <article class="article-section" id="chapter10">
-        <h2>۱۰. مرزهای دانش و آینده علم</h2>
-
-        <h3>علم همیشه در حال گسترش است</h3>
-        <p>
-            دانش بشر کامل نیست. بسیاری از پرسش‌های بنیادی هنوز پاسخ قطعی ندارند.
-            دانشمندان در زمینه‌هایی مانند منشأ حیات،
-            ماهیت ماده تاریک، ساختار دقیق مغز و امکان وجود حیات در سیارات دیگر
-            همچنان پژوهش می‌کنند.
-        </p>
-
-        <h3>زیست‌فناوری</h3>
-        <p>
-            زیست‌فناوری از موجودات زنده، سلول‌ها یا مولکول‌های زیستی
-            برای تولید محصولات و حل مسائل استفاده می‌کند.
-            این حوزه در کشاورزی، پزشکی، تولید مواد و حفاظت محیط زیست کاربرد دارد.
-        </p>
-
-        <h3>فناوری نانو</h3>
-        <p>
-            فناوری نانو به مطالعه و ساختاردهی مواد در ابعاد بسیار کوچک،
-            معمولاً در مقیاس نانومتر، می‌پردازد.
-            در این ابعاد، برخی ویژگی‌های ماده می‌توانند با حالت معمول آن تفاوت داشته باشند.
-            کاربردهای آن در الکترونیک، پزشکی و مواد پیشرفته در حال توسعه است.
-        </p>
-
-        <h3>انرژی‌های آینده</h3>
-        <p>
-            پژوهش درباره انرژی خورشیدی، بادی، ذخیره‌سازی انرژی،
-            باتری‌های پیشرفته و همجوشی هسته‌ای از مسیرهای مهم علمی و مهندسی است.
-            هیچ فناوری به‌تنهایی تمام مشکلات انرژی را حل نمی‌کند؛
-            ترکیبی از راهکارها و زیرساخت‌های مناسب مورد نیاز است.
-        </p>
-
-        <h3>کاوش فضایی</h3>
-        <p>
-            مأموریت‌های فضایی به دانشمندان امکان می‌دهند سیاره‌ها،
-            قمرها، سیارک‌ها و محیط میان‌سیاره‌ای را بررسی کنند.
-            تلسکوپ‌های فضایی نیز با مشاهده طول موج‌های مختلف،
-            اطلاعات تازه‌ای درباره تاریخ و ساختار جهان فراهم می‌کنند.
-        </p>
-
-        <h3>پرسش‌های باز</h3>
-        <p>
-            آیا در جایی دیگر از جهان حیات وجود دارد؟
-            ماده تاریک از چه ساخته شده است؟
-            چگونه می‌توان مغز و آگاهی را بهتر شناخت؟
-            آیا می‌توان انرژی پاک و ارزان را در مقیاس بسیار بزرگ تولید کرد؟
-            این پرسش‌ها نشان می‌دهند که مسیر علم هنوز ادامه دارد.
-        </p>
-    </article>
-
-
-    <div class="article-section">
-        <h2>نتیجه‌گیری دانشنامه</h2>
-        <p>
-            شاخه‌های علمی در ظاهر موضوعات متفاوتی دارند،
-            اما در واقع به یکدیگر وابسته‌اند.
-            فیزیک به فهم ساختار ماده کمک می‌کند،
-            شیمی بر پایه رفتار اتم‌ها و مولکول‌ها شکل گرفته،
-            زیست‌شناسی از قوانین شیمی و فیزیک بهره می‌برد
-            و ریاضیات زبان مشترک بسیاری از این علوم است.
-        </p>
-        <p>
-            نجوم برای شناخت جهان از فیزیک استفاده می‌کند،
-            زمین‌شناسی تاریخ سیاره ما را بازسازی می‌کند
-            و هوش مصنوعی و مهندسی ابزارهای تازه‌ای برای پژوهش فراهم می‌آورند.
-        </p>
-        <p>
-            مهم‌ترین ویژگی علم، پرسشگری و آمادگی برای اصلاح دانسته‌هاست.
-            هر پاسخ علمی می‌تواند آغاز پرسشی تازه باشد.
-            شناخت جهان سفری است که با کنجکاوی آغاز می‌شود
-            و با مشاهده، تفکر، آزمایش و یادگیری ادامه پیدا می‌کند.
-        </p>
-    </div>
-
-    <button class="action" onclick="showPage('articles')">
-        بازگشت به مقالات
-    </button>
-
-</section>
-
-
-<!-- صفحه نتیجه گیری سایت -->
-<section id="conclusion" class="page">
-
-    <div class="hero">
-        <h2>نتیجه‌گیری</h2>
-        <p>دانش، حاصل پرسشگری و تلاش برای شناخت جهان است.</p>
-    </div>
-
-    <div class="card">
-        <h2>علم؛ سفری بی‌پایان</h2>
-        <p>
-            جهان پر از پدیده‌هایی است که هنوز درباره آن‌ها پرسش داریم.
-            علم به ما کمک می‌کند به جای تکیه بر حدس،
-            با مشاهده، آزمایش و استدلال به شناخت دقیق‌تری برسیم.
-        </p>
-        <p>
-            هدف این مجموعه فقط جمع‌آوری اطلاعات نیست؛
-            بلکه ایجاد فرصتی برای یادگیری، تفکر و کشف ارتباط میان شاخه‌های مختلف علم است.
-        </p>
-        <p>
-            شاید مهم‌ترین نتیجه این باشد:
-            هرچه بیشتر می‌آموزیم، پرسش‌های تازه‌تری برای کشف کردن پیدا می‌کنیم.
-        </p>
-    </div>
-
-    <button class="action" onclick="showPage('home')">
-        بازگشت به خانه
-    </button>
-
-</section>
-
-</main>
-
-<footer>
-    <p>دنیای علم</p>
-    <p>جایی برای پرسیدن، آموختن و کشف کردن</p>
-</footer>
-
-
-<script>
-function showPage(pageId, button) {
-    document.querySelectorAll('.page').forEach(function(page) {
-        page.classList.remove('active');
-    });
-
-    const selectedPage = document.getElementById(pageId);
-
-    if (selectedPage) {
-        selectedPage.classList.add('active');
-    }
-
-    document.querySelectorAll('nav button').forEach(function(btn) {
-        btn.classList.remove('active');
-    });
-
-    if (button) {
-        button.classList.add('active');
-    } else {
-        const navButtons = document.querySelectorAll('nav button');
-        if (pageId === 'home') navButtons[0].classList.add('active');
-        if (pageId === 'articles') navButtons[1].classList.add('active');
-        if (pageId === 'conclusion') navButtons[2].classList.add('active');
-    }
-
-    window.scrollTo(0, 0);
-}
-
-const randomTopics = [
-    {
-        title: "چرا آسمان شب تاریک است؟",
-        text: "با وجود تعداد بسیار زیاد ستاره‌ها، آسمان شب کاملاً روشن نیست. این پرسش با موضوعی در کیهان‌شناسی به نام پارادوکس اولبرس ارتباط دارد."
-    },
-    {
-        title: "آیا زمان همیشه با یک سرعت می‌گذرد؟",
-        text: "طبق نظریه نسبیت، اندازه‌گیری زمان به حرکت ناظر و میدان گرانشی وابسته است."
-    },
-    {
-        title: "چرا اتم‌ها به یکدیگر پیوند می‌دهند؟",
-        text: "اتم‌ها می‌توانند با آرایش‌های الکترونی مختلف به ساختارهایی پایدارتر برسند. پیوندهای شیمیایی در شکل‌گیری مواد نقش اساسی دارند."
-    },
-    {
-        title: "آیا تمام سلول‌های بدن یکسان‌اند؟",
-        text: "بسیاری از سلول‌های بدن اطلاعات ژنتیکی مشابهی دارند، اما به دلیل تفاوت در فعالیت ژن‌ها، شکل و وظایف متفاوتی پیدا می‌کنند."
-    },
-    {
-        title: "هوش مصنوعی چگونه یاد می‌گیرد؟",
-        text: "بسیاری از مدل‌های هوش مصنوعی با تحلیل داده‌ها و تنظیم پارامترهای محاسباتی، الگوهای موجود در اطلاعات را یاد می‌گیرند."
-    },
-    {
-        title: "چرا زمین زلزله دارد؟",
-        text: "حرکت صفحه‌های زمین‌ساختی باعث ایجاد تنش در سنگ‌ها می‌شود. آزاد شدن ناگهانی بخشی از این انرژی می‌تواند زمین‌لرزه ایجاد کند."
-    }
-];
-
-function newRandom() {
-    const item = randomTopics[
-        Math.floor(Math.random() * randomTopics.length)
-    ];
-
-    document.getElementById('randomContent').innerHTML =
-        '<h3>' + item.title + '</h3><p>' + item.text + '</p>';
-}
-
-newRandom();
-</script>
+  </footer>
+
+
+  <!-- Notification -->
+  <div
+    id="notification"
+    class="notification"
+    role="status"
+    aria-live="polite">
+  </div>
 
 </body>
 </html>
